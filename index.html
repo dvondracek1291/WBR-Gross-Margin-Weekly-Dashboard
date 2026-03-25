@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WBR Gross Margin — March 1–24, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f4f8;--surface:#fff;--surface2:#edf0f6;--border:#dde1ec;
+  --accent:#2f72e8;--accent2:#0fa882;--accent3:#d97b1a;--accent4:#c93a5c;
+  --text:#1a1e2e;--muted:#7a839a;--positive:#0fa882;--negative:#c93a5c;
+  --font-head:'Sora',sans-serif;--font-mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-head);font-size:14px;}
+header{background:linear-gradient(135deg,#1a2a5e 0%,#2f72e8 100%);color:#fff;padding:20px 36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;}
+header h1{font-size:1.45rem;font-weight:700;font-family:var(--font-head);}
+header .sub{font-family:var(--font-mono);font-size:.75rem;opacity:.75;margin-top:4px;}
+.header-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.tariff-wrap{display:flex;flex-direction:column;gap:3px;}
+.tariff-wrap label{font-family:var(--font-mono);font-size:.65rem;text-transform:uppercase;opacity:.75;}
+.tariff-input{width:96px;padding:5px 8px;border:1px solid rgba(255,255,255,.4);border-radius:6px;background:rgba(255,255,255,.15);color:#fff;font-family:var(--font-mono);font-size:.85rem;}
+.tariff-input::placeholder{opacity:.5;}
+.badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:6px 12px;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.05em;font-weight:700;white-space:nowrap;}
+.tab-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 36px;display:flex;gap:4px;overflow-x:auto;}
+.tab-btn{font-family:var(--font-head);font-size:.78rem;font-weight:600;padding:12px 16px;border:none;background:none;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+.tab-content{padding:30px 36px;max-width:1400px;}
+.section-title{font-family:var(--font-mono);font-size:.68rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px;}
+.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;position:relative;overflow:hidden;}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.kpi-card.c0::before{background:var(--accent);}
+.kpi-card.c1::before{background:var(--accent2);}
+.kpi-card.c2::before{background:var(--accent3);}
+.kpi-card.c3::before{background:var(--accent4);}
+.kpi-label{font-family:var(--font-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;}
+.kpi-val{font-size:1.7rem;font-weight:700;line-height:1;}
+.kpi-sub{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);margin-top:6px;}
+.val-pos{color:var(--positive);}
+.val-neg{color:var(--negative);}
+.val-warn{color:var(--accent3);}
+/* Scorecard */
+.scorecard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:28px;}
+.sc-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;}
+.sc-label{font-family:var(--font-mono);font-size:.68rem;text-transform:uppercase;color:var(--muted);}
+.sc-val{font-size:1.3rem;font-weight:700;margin:6px 0 2px;}
+.sc-sub{font-family:var(--font-mono);font-size:.7rem;}
+.sc-pos .sc-val,.sc-pos .sc-sub{color:var(--positive);}
+.sc-neg .sc-val,.sc-neg .sc-sub{color:var(--negative);}
+.sc-warn .sc-val,.sc-warn .sc-sub{color:var(--accent3);}
+.sc-neu .sc-val,.sc-neu .sc-sub{color:var(--accent);}
+/* Pace bars */
+.exec-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:20px;}
+.pace-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--border);}
+.pace-row:first-child{border-top:none;}
+.pace-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.pace-label{font-family:var(--font-head);font-size:.82rem;min-width:160px;}
+.pace-bar-wrap{flex:1;background:var(--surface2);border-radius:4px;height:10px;overflow:hidden;position:relative;}
+.pace-bar-fill{height:100%;border-radius:4px;transition:width .3s;}
+.pace-bar-fill.fav{background:rgba(47,114,232,.35);}
+.pace-bar-fill.unfav{background:rgba(201,58,92,.35);}
+.pace-marker{position:absolute;top:-2px;height:14px;width:2px;background:var(--muted);border-radius:1px;}
+.pace-vals{font-family:var(--font-mono);font-size:.72rem;min-width:180px;text-align:right;display:flex;gap:8px;justify-content:flex-end;}
+/* Channel cards */
+.channel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:28px;}
+.ch-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;}
+.ch-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.ch-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.ch-name{font-size:.82rem;font-weight:600;}
+.ch-net{font-size:1.7rem;font-weight:700;margin-bottom:10px;}
+.ch-progress-wrap{background:var(--surface2);border-radius:3px;height:6px;margin-bottom:12px;}
+.ch-progress-fill{height:100%;border-radius:3px;}
+.ch-row{display:flex;justify-content:space-between;padding:3px 0;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:.72rem;}
+.ch-row-label{color:var(--muted);}
+/* Tables */
+.summary-table-wrap{overflow-x:auto;margin-bottom:24px;}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+thead th{font-family:var(--font-mono);font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 14px;background:var(--surface2);border-bottom:1px solid var(--border);}
+thead th:first-child{text-align:left;}
+thead th:not(:first-child){text-align:right;}
+tbody td{padding:10px 14px;border-top:1px solid var(--border);}
+tbody td:first-child{font-family:var(--font-head);font-size:.82rem;}
+tbody td:not(:first-child){font-family:var(--font-mono);font-size:.8rem;text-align:right;}
+tfoot td{padding:10px 14px;border-top:2px solid var(--border);font-family:var(--font-mono);font-size:.8rem;font-weight:500;background:var(--surface2);}
+tfoot td:first-child{font-family:var(--font-head);font-size:.82rem;font-weight:700;}
+tfoot td:not(:first-child){text-align:right;}
+tbody tr:hover{background:var(--surface2);}
+/* Margin cards */
+.margin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:28px;}
+.margin-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;}
+.margin-pct{font-size:2.2rem;font-weight:700;margin:8px 0;}
+.gauge-wrap{background:var(--surface2);border-radius:3px;height:6px;margin-bottom:12px;}
+/* Membership */
+.mem-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px;}
+.mem-stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;}
+.mem-stat-val{font-size:2.4rem;font-weight:700;margin:8px 0;}
+.pace-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:20px;}
+.mem-pace-bar{background:var(--surface2);border-radius:6px;height:20px;position:relative;overflow:visible;margin:16px 0;}
+.mem-pace-fill{height:100%;border-radius:6px;background:var(--accent);}
+.mem-pace-marker{position:absolute;top:-4px;width:3px;height:28px;background:var(--accent3);border-radius:2px;}
+/* Ship cost badge */
+.ship-cost-pct{padding:2px 8px;border-radius:12px;font-family:var(--font-mono);font-size:.75rem;font-weight:600;}
+.ship-pct-low{background:#e6f9f4;color:#0a7a60;}
+.ship-pct-mid{background:#fff4e5;color:#9e5a12;}
+.ship-pct-high{background:#fdedf1;color:#a12840;}
+/* Cost Insights */
+.ci-inputs-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:20px;}
+.ci-input-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;min-width:220px;}
+.ci-input-label{font-family:var(--font-mono);font-size:.68rem;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;}
+.ci-input-field{width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-family:var(--font-mono);font-size:.85rem;color:var(--text);background:var(--surface);}
+.ci-input-hint{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);margin-top:5px;}
+.ci-summary-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:16px;}
+.ci-summary-header{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px;}
+.ci-summary-title{font-size:.82rem;font-weight:600;}
+.ci-summary-sub{font-family:var(--font-mono);font-size:.67rem;color:var(--muted);}
+.ci-metric-row{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--border);}
+.ci-metric-label{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);}
+.ci-metric-val{font-family:var(--font-mono);font-size:.78rem;font-weight:500;}
+.ci-total-row{display:flex;justify-content:space-between;padding:10px 0;border-top:2px solid var(--border);}
+.ci-total-label{font-size:.8rem;font-weight:600;}
+.ci-total-val{font-family:var(--font-mono);font-size:.9rem;font-weight:700;}
+.ci-vs-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;margin-top:10px;}
+.ci-vs-row-pos{background:#e6f9f4;}
+.ci-vs-row-neg{background:#fdedf1;}
+.ci-vs-label{font-family:var(--font-mono);font-size:.7rem;color:var(--muted);}
+.ci-vs-val{font-family:var(--font-mono);font-size:.75rem;font-weight:600;}
+/* Cat table */
+.cat-block{margin-bottom:20px;}
+.cat-block-title{font-family:var(--font-mono);font-size:.68rem;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+/* Resp */
+@media(max-width:768px){.tab-content{padding:16px;}header{padding:16px;}.tab-bar{padding:0 16px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Weekly Business Review — Gross Margin</h1>
+    <div class="sub" id="header-sub">Epic Gardening &nbsp;|&nbsp; March 1–24, 2026 &nbsp;|&nbsp; MTD through today &nbsp;|&nbsp; INTERNAL USE ONLY</div>
+  </div>
+  <div class="header-right">
+    <div class="tariff-wrap">
+      <label for="tariff-input">Monthly Tariff Adj ($)</label>
+      <input class="tariff-input" id="tariff-input" type="number" value="45000" step="1000" placeholder="45000">
+    </div>
+    <div class="badge">INTERNAL USE ONLY</div>
+  </div>
+</header>
+
+<nav class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('exec-summary',this)">Executive Summary</button>
+  <button class="tab-btn" onclick="switchTab('net-revenue',this)">Net Revenue</button>
+  <button class="tab-btn" onclick="switchTab('purchase-margin',this)">Purchase Margin</button>
+  <button class="tab-btn" onclick="switchTab('eg-membership',this)">EG Membership</button>
+  <button class="tab-btn" onclick="switchTab('ship-analysis',this)">Ship Analysis</button>
+  <button class="tab-btn" onclick="switchTab('cost-insights',this)">Cost Insights</button>
+</nav>
+
+<div class="tab-content" id="tab-exec-summary"></div>
+<div class="tab-content" id="tab-net-revenue" style="display:none"></div>
+<div class="tab-content" id="tab-purchase-margin" style="display:none"></div>
+<div class="tab-content" id="tab-eg-membership" style="display:none"></div>
+<div class="tab-content" id="tab-ship-analysis" style="display:none"></div>
+<div class="tab-content" id="tab-cost-insights" style="display:none"></div>
+
+<script>
+// ── Date Parameters ──────────────────────────────────────────────────────────
+const DAYS = 24;
+const MONTH_DAYS = 31;
+const REPORT_LABEL = 'March 1–24, 2026';
+const MONTH_NAME = 'March';
+
+// ── Channel Definitions ──────────────────────────────────────────────────────
+const CHANNELS = ['EG - ECommerce','BIO - ECommerce','Wholesale','3rd Party Marketplace'];
+const DOTS = {
+  'EG - ECommerce':'var(--accent)',
+  'BIO - ECommerce':'var(--accent2)',
+  'Wholesale':'var(--accent3)',
+  '3rd Party Marketplace':'var(--accent4)'
+};
+
+// ── Net Revenue Raw (post-sign-fix, membership excluded from EG gross) ───────
+// Revenue accounts negated to positive; discounts/adj stay positive
+const NR_RAW = {
+  'EG - ECommerce':        {gross:1676985.77, shipping:43066.90, discounts:279566.60, adj:0},
+  'BIO - ECommerce':       {gross:463912.51,  shipping:22430.55, discounts:23699.92,  adj:0},
+  'Wholesale':             {gross:1746310.96, shipping:0,         discounts:29058.02,  adj:35241.31},
+  '3rd Party Marketplace': {gross:85001.86,   shipping:0,         discounts:0,         adj:0}
+};
+
+// ── COGS Base (purchase COGS, account 50010, positive) ───────────────────────
+const COGS_BASE = {
+  'EG - ECommerce':553340.52,
+  'BIO - ECommerce':62730.80,
+  'Wholesale':282491.22,
+  '3rd Party Marketplace':19192.03
+};
+
+// ── EG Membership ────────────────────────────────────────────────────────────
+const MEM = {units:1666, revenue:81634};
+const MEM_FC = {units:2500, revenue:122500};
+
+// ── Broomfield Ship Cost (Location 1) ────────────────────────────────────────
+const SHIP_BF = {
+  'EG - ECommerce':        {ff:8610,  with_cost:8335,  cost:83886.62},
+  'BIO - ECommerce':       {ff:11036, with_cost:10885, cost:49749.26},
+  'Wholesale':             {ff:2892,  with_cost:2844,  cost:60146.92},
+  '3rd Party Marketplace': {ff:1092,  with_cost:1085,  cost:9045.92}
+};
+
+// ── Expeditors Ship Cost (Locations 2 & 9, $21/unit flat) ───────────────────
+const EXP_RATE = 21;
+const SHIP_EXP = {
+  'EG - ECommerce':        {ff:2378, units:5622},
+  'BIO - ECommerce':       {ff:210,  units:464},
+  'Wholesale':             {ff:23,   units:345},
+  '3rd Party Marketplace': {ff:50,   units:92}
+};
+
+// ── Forecasts ─────────────────────────────────────────────────────────────────
+const FC = {
+  'EG - ECommerce':        {rev:1686868, margin:0.655, ship:297348},
+  'BIO - ECommerce':       {rev:908749,  margin:0.850, ship:94769},
+  'Wholesale':             {rev:2921302, margin:0.876, ship:53022},
+  '3rd Party Marketplace': {rev:236835,  margin:0.750, ship:9454}
+};
+const FC_FF   = {EG_BF:12748, EG_EXP:7028,  BIO:18533, TP:1975, WS:3632};
+const FC_AVG  = {EG_BF:11.20, EG_EXP:22.00, BIO:5.11,  TP:4.78, WS:14.59};
+const FC_COST = {EG_BF:142727,EG_EXP:154618,BIO:94738, TP:9448, WS:53003};
+const TARIFF_MONTHLY_DEFAULT = 45000;
+
+// ── Cost Insights Constants ───────────────────────────────────────────────────
+// OTHER_COGS from accounts 50020/50040/50050 (internal IDs 298/301/302) — queried live from NetSuite (March 1–24, 2026)
+const OTHER_COGS = {inbound_freight:6247.67, other_cogs:6134.06, inventory_adjustments:21992.29};
+const OTHER_COGS_FC    = 88178;
+const PICKPACK_RATE    = 2.75;
+const PICKPACK_FC      = 30221;
+const WAREHOUSE_LBR_FC = 160000;
+
+// ── Category Data (negated to positive, pre-aggregated by category name) ─────
+const CATS = {
+  'EG - ECommerce': [
+    {cat:'Raised Garden Beds',  qty:5773,  gross:1042655.90},
+    {cat:'Seed Starting',       qty:21048, gross:328067.07},
+    {cat:'Planters',            qty:1557,  gross:125354.83},
+    {cat:'Finished Seed',       qty:27558, gross:101707.39},
+    {cat:'Garden Tools',        qty:564,   gross:26893.99},
+    {cat:'Live Plants & Trees', qty:148,   gross:14586.97},
+    {cat:'Gifts & Merchandise', qty:2010,  gross:11144.01},
+    {cat:'Hardgoods Bundles',   qty:156,   gross:8298.44},
+    {cat:'Other Hardware',      qty:77,    gross:6175.16},
+    {cat:'Other',               qty:1260,  gross:6554.00},
+    {cat:'Raised Bed Parts',    qty:213,   gross:2848.67},
+    {cat:'Seed Shakers',        qty:90,    gross:2699.35}
+  ],
+  'BIO - ECommerce': [
+    {cat:'Finished Seed',       qty:89677, gross:324207.11},
+    {cat:'Raised Garden Beds',  qty:478,   gross:93956.69},
+    {cat:'Seed Starting',       qty:1067,  gross:14566.09},
+    {cat:'Other',               qty:1732,  gross:10577.09},
+    {cat:'Seed Shakers',        qty:502,   gross:9167.06},
+    {cat:'Planters',            qty:108,   gross:6980.16},
+    {cat:'Live Plants & Trees', qty:41,    gross:3277.95},
+    {cat:'Garden Tools',        qty:16,    gross:839.20},
+    {cat:'Gifts & Merchandise', qty:24,    gross:341.16},
+    {cat:'Other Hardware',      qty:171,   gross:0}
+  ],
+  'Wholesale': [
+    {cat:'Finished Seed',       qty:1070136, gross:1616588.77},
+    {cat:'Other',               qty:25980,   gross:60882.14},
+    {cat:'Raised Garden Beds',  qty:389,     gross:36761.22},
+    {cat:'Seed Starting',       qty:5401,    gross:17474.48},
+    {cat:'Seed Shakers',        qty:1282,    gross:14604.35},
+    {cat:'Gifts & Merchandise', qty:121,     gross:0}
+  ],
+  '3rd Party Marketplace': [
+    {cat:'Seed Starting',       qty:1378, gross:45549.79},
+    {cat:'Other',               qty:329,  gross:14835.31},
+    {cat:'Raised Garden Beds',  qty:113,  gross:13172.02},
+    {cat:'Planters',            qty:142,  gross:4688.46},
+    {cat:'Finished Seed',       qty:365,  gross:5252.50},
+    {cat:'Seed Shakers',        qty:59,   gross:1503.78}
+  ]
+};
+
+// ── Helper Functions ──────────────────────────────────────────────────────────
+const fmt    = v => '$' + Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0});
+const fmtN   = v => Math.round(v).toLocaleString('en-US');
+const fmtPct = v => (v * 100).toFixed(1) + '%';
+const fmtPP  = v => (v >= 0 ? '+' : '') + (v * 100).toFixed(2) + ' pp';
+const prorated = monthly => monthly * DAYS / MONTH_DAYS;
+const tariffVal = () => parseFloat(document.getElementById('tariff-input').value) || 0;
+
+function pctBadge(pct) {
+  const c = pct < 0.10 ? 'ship-pct-low' : pct < 0.16 ? 'ship-pct-mid' : 'ship-pct-high';
+  return `<span class="ship-cost-pct ${c}">${(pct*100).toFixed(1)}%</span>`;
+}
+function varClass(v, invert) {
+  if (invert) v = -v;
+  return v >= 0 ? 'val-pos' : 'val-neg';
+}
+function varStr(v, dollar) {
+  const sign = v >= 0 ? '+' : '';
+  return dollar ? sign + fmt(v) : sign + (v*100).toFixed(1) + '%';
+}
+
+// ── Computed Data ─────────────────────────────────────────────────────────────
+function getComputed() {
+  const tariff = tariffVal();
+  const tariffAdj = prorated(tariff);
+
+  const NR = {};
+  CHANNELS.forEach(ch => {
+    const r = NR_RAW[ch];
+    NR[ch] = {...r, net: r.gross + r.shipping - r.discounts - r.adj};
+  });
+
+  const COGS_TOT = {};
+  CHANNELS.forEach(ch => {
+    COGS_TOT[ch] = COGS_BASE[ch] + (ch === 'EG - ECommerce' ? tariffAdj : 0);
+  });
+
+  const SHIP = {};
+  CHANNELS.forEach(ch => {
+    const bf  = SHIP_BF[ch].cost;
+    const exp = SHIP_EXP[ch].units * EXP_RATE;
+    SHIP[ch]  = {bf, exp, total: bf + exp};
+  });
+
+  const totalNR   = CHANNELS.reduce((s,ch) => s + NR[ch].net, 0);
+  const totalCOGS = CHANNELS.reduce((s,ch) => s + COGS_TOT[ch], 0);
+  const totalGP   = totalNR - totalCOGS;
+  const blendedMgn = totalGP / totalNR;
+
+  const totalShip = CHANNELS.reduce((s,ch) => s + SHIP[ch].total, 0);
+  const shipPctNR = totalShip / totalNR;
+
+  const totalFCRev = CHANNELS.reduce((s,ch) => s + FC[ch].rev, 0);
+  const proFCRev   = CHANNELS.reduce((s,ch) => s + prorated(FC[ch].rev), 0);
+  const blendedFCMgn = CHANNELS.reduce((s,ch) => s + FC[ch].rev * FC[ch].margin, 0) / totalFCRev;
+
+  return {NR, COGS_TOT, SHIP, tariffAdj,
+          totalNR, totalCOGS, totalGP, blendedMgn,
+          totalShip, shipPctNR,
+          totalFCRev, proFCRev, blendedFCMgn};
+}
+
+// ── Tab Switching ─────────────────────────────────────────────────────────────
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(d => d.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).style.display = 'block';
+  btn.classList.add('active');
+}
+
+// ── Render All ────────────────────────────────────────────────────────────────
+function renderAll() {
+  const d = getComputed();
+  renderExecSummary(d);
+  renderNetRevenue(d);
+  renderPurchaseMargin(d);
+  renderEGMembership(d);
+  renderShipAnalysis(d);
+  renderCostInsights(d);
+}
+
+// ── Tab 1: Executive Summary ─────────────────────────────────────────────────
+function renderExecSummary(d) {
+  const {NR, SHIP, totalNR, blendedMgn, totalShip, shipPctNR, proFCRev, blendedFCMgn} = d;
+
+  const totalProFCShip = CHANNELS.reduce((s,ch) => s + prorated(FC[ch].ship), 0);
+  const nrVar  = totalNR - proFCRev;
+  const nrVarP = nrVar / proFCRev;
+
+  // Hero KPIs
+  let h = `<div class="kpi-grid">
+    <div class="kpi-card c0">
+      <div class="kpi-label">Total Net Revenue MTD</div>
+      <div class="kpi-val">${fmt(totalNR)}</div>
+      <div class="kpi-sub ${varClass(nrVar,false)}">${varStr(nrVar,true)} (${varStr(nrVarP,false)}) vs prorated FC</div>
+    </div>
+    <div class="kpi-card c1">
+      <div class="kpi-label">Blended Purchase Margin</div>
+      <div class="kpi-val ${d.blendedMgn > blendedFCMgn ? 'val-pos':'val-neg'}">${fmtPct(blendedMgn)}</div>
+      <div class="kpi-sub">FC: ${fmtPct(blendedFCMgn)} &nbsp;|&nbsp; <span class="${blendedMgn>=blendedFCMgn?'val-pos':'val-neg'}">${fmtPP(blendedMgn-blendedFCMgn)}</span></div>
+    </div>
+    <div class="kpi-card c2">
+      <div class="kpi-label">EG Membership MTD</div>
+      <div class="kpi-val">${fmtN(MEM.units)} units</div>
+      <div class="kpi-sub">${fmt(MEM.revenue)} &nbsp;|&nbsp; FC: ${fmtN(MEM_FC.units)} units</div>
+    </div>
+    <div class="kpi-card c3">
+      <div class="kpi-label">Total Ship Cost MTD</div>
+      <div class="kpi-val">${fmt(totalShip)}</div>
+      <div class="kpi-sub">${pctBadge(shipPctNR)} of Net Revenue</div>
+    </div>
+  </div>`;
+
+  // Scorecard
+  const scItems = CHANNELS.map((ch,i) => {
+    const act = NR[ch].net;
+    const pro = prorated(FC[ch].rev);
+    const vD  = act - pro;
+    const vP  = vD / pro;
+    const cls = vD >= 0 ? 'sc-pos' : 'sc-neg';
+    return `<div class="sc-card ${cls}">
+      <div class="sc-label">${ch}</div>
+      <div class="sc-val">${varStr(vD,true)}</div>
+      <div class="sc-sub">Actual ${fmt(act)} vs pace ${fmt(pro)} (${varStr(vP,false)})</div>
+    </div>`;
+  }).join('');
+
+  // EG ship %
+  const egShipPct = SHIP['EG - ECommerce'].total / NR['EG - ECommerce'].net;
+  const egShipCls = egShipPct < 0.10 ? 'sc-pos' : egShipPct < 0.16 ? 'sc-warn' : 'sc-neg';
+
+  // Membership pace
+  const memPaceP = MEM.units / prorated(MEM_FC.units);
+  const memCls   = memPaceP >= 1 ? 'sc-pos' : memPaceP >= 0.85 ? 'sc-warn' : 'sc-neg';
+
+  // Blended margin variance
+  const mgnVar = blendedMgn - blendedFCMgn;
+  const mgnCls = mgnVar >= 0 ? 'sc-pos' : 'sc-neg';
+
+  h += `<div class="section-title">Channel Pacing &amp; Key Signals</div>
+  <div class="scorecard-grid">
+    ${scItems}
+    <div class="sc-card ${egShipCls}">
+      <div class="sc-label">EG Ship Cost %</div>
+      <div class="sc-val">${fmtPct(egShipPct)}</div>
+      <div class="sc-sub">EG ship ${fmt(SHIP['EG - ECommerce'].total)} / NR ${fmt(NR['EG - ECommerce'].net)}</div>
+    </div>
+    <div class="sc-card ${memCls}">
+      <div class="sc-label">Membership Pacing</div>
+      <div class="sc-val">${fmtN(MEM.units)} / ${fmtN(Math.round(prorated(MEM_FC.units)))} units</div>
+      <div class="sc-sub">${fmtPct(memPaceP)} of prorated target</div>
+    </div>
+    <div class="sc-card ${mgnCls}">
+      <div class="sc-label">Blended Margin Variance</div>
+      <div class="sc-val">${fmtPP(mgnVar)}</div>
+      <div class="sc-sub">Actual ${fmtPct(blendedMgn)} vs FC ${fmtPct(blendedFCMgn)}</div>
+    </div>
+  </div>`;
+
+  // Pace bar — Net Revenue
+  const maxNR = Math.max(...CHANNELS.map(ch => Math.max(NR[ch].net, prorated(FC[ch].rev)))) * 1.05;
+  h += `<div class="section-title">Net Revenue — Actual vs Prorated Forecast</div>
+  <div class="exec-section">`;
+  CHANNELS.forEach(ch => {
+    const act = NR[ch].net;
+    const pro = prorated(FC[ch].rev);
+    const fav = act >= pro;
+    const fillPct  = (act / maxNR * 100).toFixed(1);
+    const markerPct= (pro / maxNR * 100).toFixed(1);
+    h += `<div class="pace-row">
+      <span class="pace-dot" style="background:${DOTS[ch]}"></span>
+      <span class="pace-label">${ch}</span>
+      <div class="pace-bar-wrap">
+        <div class="pace-bar-fill ${fav?'fav':'unfav'}" style="width:${fillPct}%"></div>
+        <div class="pace-marker" style="left:${markerPct}%"></div>
+      </div>
+      <div class="pace-vals">
+        <span style="color:${fav?'var(--positive)':'var(--negative)'}">A: ${fmt(act)}</span>
+        <span style="color:var(--muted)">FC: ${fmt(pro)}</span>
+      </div>
+    </div>`;
+  });
+  h += `</div>`;
+
+  // Pace bar — Ship Cost
+  const maxSh = Math.max(...CHANNELS.map(ch => Math.max(SHIP[ch].total, prorated(FC[ch].ship)))) * 1.05;
+  h += `<div class="section-title" style="margin-top:20px">Ship Cost — Actual vs Prorated Forecast</div>
+  <div class="exec-section">`;
+  CHANNELS.forEach(ch => {
+    const act = SHIP[ch].total;
+    const pro = prorated(FC[ch].ship);
+    const fav = act <= pro; // lower ship cost = favorable
+    const fillPct  = (act / maxSh * 100).toFixed(1);
+    const markerPct= (pro / maxSh * 100).toFixed(1);
+    h += `<div class="pace-row">
+      <span class="pace-dot" style="background:${DOTS[ch]}"></span>
+      <span class="pace-label">${ch}</span>
+      <div class="pace-bar-wrap">
+        <div class="pace-bar-fill ${fav?'fav':'unfav'}" style="width:${fillPct}%"></div>
+        <div class="pace-marker" style="left:${markerPct}%"></div>
+      </div>
+      <div class="pace-vals">
+        <span style="color:${fav?'var(--positive)':'var(--negative)'}">A: ${fmt(act)}</span>
+        <span style="color:var(--muted)">FC: ${fmt(pro)}</span>
+      </div>
+    </div>`;
+  });
+  h += `</div>`;
+
+  document.getElementById('tab-exec-summary').innerHTML = h;
+}
+
+// ── Tab 2: Net Revenue ───────────────────────────────────────────────────────
+function renderNetRevenue(d) {
+  const {NR} = d;
+  const totalNR = CHANNELS.reduce((s,ch) => s + NR[ch].net, 0);
+  const maxNet  = Math.max(...CHANNELS.map(ch => NR[ch].net));
+
+  // Channel cards
+  let h = `<div class="section-title">MTD Net Revenue by Channel</div><div class="channel-grid">`;
+  CHANNELS.forEach(ch => {
+    const r   = NR[ch];
+    const pct = r.net / maxNet * 100;
+    h += `<div class="ch-card">
+      <div class="ch-header"><span class="ch-dot" style="background:${DOTS[ch]}"></span><span class="ch-name">${ch}</span></div>
+      <div class="ch-net">${fmt(r.net)}</div>
+      <div class="ch-progress-wrap"><div class="ch-progress-fill" style="width:${pct}%;background:${DOTS[ch]}"></div></div>
+      <div class="ch-row"><span class="ch-row-label">Gross Sales</span><span>${fmt(r.gross)}</span></div>
+      <div class="ch-row"><span class="ch-row-label">+ Shipping Income</span><span>${fmt(r.shipping)}</span></div>
+      <div class="ch-row"><span class="ch-row-label">– Discounts</span><span style="color:var(--negative)">–${fmt(r.discounts)}</span></div>
+      ${r.adj !== 0 ? `<div class="ch-row"><span class="ch-row-label">– Sales Adj (49000)</span><span style="color:var(--negative)">–${fmt(r.adj)}</span></div>` : ''}
+    </div>`;
+  });
+  h += `</div>`;
+
+  // Combined Summary Table
+  h += `<div class="section-title">Combined Net Revenue Summary</div>
+  <div class="summary-table-wrap"><table>
+    <thead><tr><th>Channel</th><th>Gross Sales</th><th>Shipping Income</th><th>Sales Discounts</th><th>Sales Adj (49000)</th><th>Net Revenue</th></tr></thead>
+    <tbody>`;
+  CHANNELS.forEach(ch => {
+    const r = NR[ch];
+    h += `<tr><td>${ch}</td><td>${fmt(r.gross)}</td><td>${fmt(r.shipping)}</td><td>${fmt(r.discounts)}</td><td>${r.adj?fmt(r.adj):'—'}</td><td><strong>${fmt(r.net)}</strong></td></tr>`;
+  });
+  const tG = CHANNELS.reduce((s,ch)=>s+NR[ch].gross,0);
+  const tS = CHANNELS.reduce((s,ch)=>s+NR[ch].shipping,0);
+  const tD = CHANNELS.reduce((s,ch)=>s+NR[ch].discounts,0);
+  const tA = CHANNELS.reduce((s,ch)=>s+NR[ch].adj,0);
+  h += `</tbody><tfoot><tr><td>Total</td><td>${fmt(tG)}</td><td>${fmt(tS)}</td><td>${fmt(tD)}</td><td>${fmt(tA)}</td><td>${fmt(totalNR)}</td></tr></tfoot>
+  </table></div>`;
+
+  // Forecast Variance Table
+  h += `<div class="section-title">Net Revenue — Forecast Variance</div>
+  <div class="summary-table-wrap"><table>
+    <thead><tr><th>Channel</th><th>Monthly FC</th><th>Prorated FC</th><th>Actual</th><th>$ Var</th><th>% Var</th></tr></thead>
+    <tbody>`;
+  CHANNELS.forEach(ch => {
+    const act = NR[ch].net;
+    const pro = prorated(FC[ch].rev);
+    const vD  = act - pro;
+    const vP  = vD / pro;
+    h += `<tr><td>${ch}</td><td>${fmt(FC[ch].rev)}</td><td>${fmt(pro)}</td><td>${fmt(act)}</td>
+      <td class="${varClass(vD,false)}">${varStr(vD,true)}</td>
+      <td class="${varClass(vP,false)}">${varStr(vP,false)}</td></tr>`;
+  });
+  const proTot = CHANNELS.reduce((s,ch)=>s+prorated(FC[ch].rev),0);
+  const fcTot  = CHANNELS.reduce((s,ch)=>s+FC[ch].rev,0);
+  const vDT = totalNR - proTot;
+  const vPT = vDT / proTot;
+  h += `</tbody><tfoot><tr><td>Total</td><td>${fmt(fcTot)}</td><td>${fmt(proTot)}</td><td>${fmt(totalNR)}</td>
+    <td class="${varClass(vDT,false)}">${varStr(vDT,true)}</td>
+    <td class="${varClass(vPT,false)}">${varStr(vPT,false)}</td></tr></tfoot>
+  </table></div>`;
+
+  // Revenue by Category
+  h += `<div class="section-title">Revenue by Item Category</div>`;
+  CHANNELS.forEach(ch => {
+    const cats = [...CATS[ch]].sort((a,b) => b.gross - a.gross);
+    const chTotal = cats.reduce((s,c) => s+c.gross, 0);
+    h += `<div class="cat-block">
+      <div class="cat-block-title"><span class="pace-dot" style="background:${DOTS[ch]}"></span>${ch}</div>
+      <div class="summary-table-wrap"><table>
+        <thead><tr><th>Category</th><th>Gross Sales</th><th>Units</th><th>ASP</th><th>% of Channel</th></tr></thead>
+        <tbody>`;
+    cats.forEach(c => {
+      const asp  = c.qty > 0 ? c.gross / c.qty : 0;
+      const pct  = chTotal > 0 ? c.gross / chTotal : 0;
+      h += `<tr><td>${c.cat}</td><td>${fmt(c.gross)}</td><td>${fmtN(c.qty)}</td><td>${fmt(asp)}</td><td>${fmtPct(pct)}</td></tr>`;
+    });
+    h += `</tbody><tfoot><tr><td>Total</td><td>${fmt(chTotal)}</td><td>—</td><td>—</td><td>100.0%</td></tr></tfoot>
+    </table></div></div>`;
+  });
+
+  document.getElementById('tab-net-revenue').innerHTML = h;
+}
+
+// ── Tab 3: Purchase Margin ────────────────────────────────────────────────────
+function renderPurchaseMargin(d) {
+  const {NR, COGS_TOT, tariffAdj, totalNR, blendedMgn, blendedFCMgn} = d;
+
+  // Margin cards
+  let h = `<div class="section-title">Gross Margin by Channel</div><div class="margin-grid">`;
+  CHANNELS.forEach(ch => {
+    const nr  = NR[ch].net;
+    const cg  = COGS_TOT[ch];
+    const gp  = nr - cg;
+    const mgn = gp / nr;
+    const fcM = FC[ch].margin;
+    const v   = mgn - fcM;
+    const cls = v >= 0 ? 'val-pos' : 'val-neg';
+    h += `<div class="margin-card">
+      <div class="ch-header"><span class="ch-dot" style="background:${DOTS[ch]}"></span><span class="ch-name">${ch}</span></div>
+      <div class="margin-pct ${cls}">${fmtPct(mgn)}</div>
+      <div class="gauge-wrap"><div style="width:${(mgn*100).toFixed(1)}%;height:6px;border-radius:3px;background:${DOTS[ch]}"></div></div>
+      <div class="ch-row"><span class="ch-row-label">Net Revenue</span><span>${fmt(nr)}</span></div>
+      <div class="ch-row"><span class="ch-row-label">Total COGS</span><span>${fmt(cg)}</span></div>
+      <div class="ch-row"><span class="ch-row-label">Gross Profit</span><span>${fmt(gp)}</span></div>
+      <div class="ch-row"><span class="ch-row-label">FC Margin</span><span>${fmtPct(fcM)}</span></div>
+      <div class="ch-row"><span class="ch-row-label">Variance</span><span class="${cls}">${fmtPP(v)}</span></div>
+    </div>`;
+  });
+  h += `</div>`;
+
+  // Margin Detail Table
+  h += `<div class="section-title">Margin Detail — Tariff-Adjusted (Prorated tariff applied to EG only)</div>
+  <div class="summary-table-wrap"><table>
+    <thead><tr><th>Channel</th><th>Net Revenue</th><th>Base COGS</th><th>Tariff Adj</th><th>Total COGS</th><th>Gross Profit</th><th>Margin %</th><th>FC Margin</th><th>Var (pp)</th></tr></thead>
+    <tbody>`;
+  CHANNELS.forEach(ch => {
+    const nr  = NR[ch].net;
+    const bc  = COGS_BASE[ch];
+    const ta  = ch === 'EG - ECommerce' ? tariffAdj : 0;
+    const tc  = bc + ta;
+    const gp  = nr - tc;
+    const mgn = gp / nr;
+    const v   = mgn - FC[ch].margin;
+    h += `<tr><td>${ch}</td><td>${fmt(nr)}</td><td>${fmt(bc)}</td><td>${ta?fmt(ta):'—'}</td><td>${fmt(tc)}</td><td>${fmt(gp)}</td>
+      <td><strong>${fmtPct(mgn)}</strong></td><td>${fmtPct(FC[ch].margin)}</td>
+      <td class="${v>=0?'val-pos':'val-neg'}">${fmtPP(v)}</td></tr>`;
+  });
+  const tNR  = CHANNELS.reduce((s,ch)=>s+NR[ch].net,0);
+  const tBC  = CHANNELS.reduce((s,ch)=>s+COGS_BASE[ch],0);
+  const tTA  = tariffAdj;
+  const tTC  = CHANNELS.reduce((s,ch)=>s+COGS_TOT[ch],0);
+  const tGP  = tNR - tTC;
+  const tMgn = tGP / tNR;
+  const tVar = tMgn - blendedFCMgn;
+  h += `</tbody><tfoot><tr><td>Total / Blended</td><td>${fmt(tNR)}</td><td>${fmt(tBC)}</td><td>${fmt(tTA)}</td><td>${fmt(tTC)}</td><td>${fmt(tGP)}</td>
+    <td><strong>${fmtPct(tMgn)}</strong></td><td>${fmtPct(blendedFCMgn)}</td>
+    <td class="${tVar>=0?'val-pos':'val-neg'}">${fmtPP(tVar)}</td></tr></tfoot>
+  </table></div>`;
+
+  document.getElementById('tab-purchase-margin').innerHTML = h;
+}
+
+// ── Tab 4: EG Membership ─────────────────────────────────────────────────────
+function renderEGMembership(d) {
+  const proUnits = prorated(MEM_FC.units);
+  const proRev   = prorated(MEM_FC.revenue);
+  const daysLeft = MONTH_DAYS - DAYS;
+  const unitsNeeded = daysLeft > 0 ? (MEM_FC.units - MEM.units) / daysLeft : 0;
+  const pacePct  = MEM.units / proUnits;
+
+  let h = `<div class="section-title">EG Membership — MTD ${REPORT_LABEL}</div>
+  <div class="mem-stat-grid">
+    <div class="mem-stat">
+      <div class="kpi-label">Units Sold MTD</div>
+      <div class="mem-stat-val ${MEM.units >= proUnits ? 'val-pos':'val-neg'}">${fmtN(MEM.units)}</div>
+      <div class="kpi-sub">Target: ${fmtN(Math.round(proUnits))} (prorated)</div>
+    </div>
+    <div class="mem-stat">
+      <div class="kpi-label">Revenue MTD</div>
+      <div class="mem-stat-val">${fmt(MEM.revenue)}</div>
+      <div class="kpi-sub">Prorated target: ${fmt(proRev)}</div>
+    </div>
+    <div class="mem-stat">
+      <div class="kpi-label">Monthly FC Units</div>
+      <div class="mem-stat-val">${fmtN(MEM_FC.units)}</div>
+      <div class="kpi-sub">${fmtN(MONTH_DAYS)} days in month</div>
+    </div>
+    <div class="mem-stat">
+      <div class="kpi-label">Monthly FC Revenue</div>
+      <div class="mem-stat-val">${fmt(MEM_FC.revenue)}</div>
+      <div class="kpi-sub">Avg ${fmt(MEM_FC.revenue/MEM_FC.units)}/unit</div>
+    </div>
+  </div>`;
+
+  // Units/day needed card
+  h += `<div class="section-title">Pace to Monthly Forecast</div>
+  <div class="pace-wrap">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+      <span style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted)">Actual ${fmtN(MEM.units)} units</span>
+      <span style="font-family:var(--font-mono);font-size:.75rem;color:var(--accent3)">Prorated target ${fmtN(Math.round(proUnits))} units</span>
+      <span style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted)">Monthly FC ${fmtN(MEM_FC.units)} units</span>
+    </div>
+    <div class="mem-pace-bar">
+      <div class="mem-pace-fill" style="width:${Math.min(MEM.units/MEM_FC.units*100,100).toFixed(1)}%"></div>
+      <div class="mem-pace-marker" style="left:${(proUnits/MEM_FC.units*100).toFixed(1)}%"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px;">
+      <div class="card">
+        <div class="kpi-label">Units/Day Needed to Hit FC</div>
+        <div style="font-size:1.5rem;font-weight:700;margin-top:8px;color:${unitsNeeded>100?'var(--negative)':'var(--positive)'}">${unitsNeeded.toFixed(1)}/day</div>
+        <div class="kpi-sub">${fmtN(MEM_FC.units - MEM.units)} units remaining, ${daysLeft} days left</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Pacing %</div>
+        <div style="font-size:1.5rem;font-weight:700;margin-top:8px;color:${pacePct>=1?'var(--positive)':pacePct>=0.85?'var(--accent3)':'var(--negative)'}">${fmtPct(pacePct)}</div>
+        <div class="kpi-sub">of prorated target (${fmtN(Math.round(proUnits))} units)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Avg Selling Price MTD</div>
+        <div style="font-size:1.5rem;font-weight:700;margin-top:8px;">${MEM.units>0 ? fmt(MEM.revenue/MEM.units) : '—'}</div>
+        <div class="kpi-sub">FC ASP: ${fmt(MEM_FC.revenue/MEM_FC.units)}</div>
+      </div>
+    </div>
+  </div>`;
+
+  document.getElementById('tab-eg-membership').innerHTML = h;
+}
+
+// ── Tab 5: Ship Analysis ──────────────────────────────────────────────────────
+function renderShipAnalysis(d) {
+  const {NR, SHIP} = d;
+  const totalShip = CHANNELS.reduce((s,ch)=>s+SHIP[ch].total,0);
+  const totalNR   = CHANNELS.reduce((s,ch)=>s+NR[ch].net,0);
+
+  let h = `<div class="section-title">Combined Ship Cost Summary by Channel</div>
+  <div class="summary-table-wrap"><table>
+    <thead><tr><th>Channel</th><th>Broomfield Cost</th><th>Expeditors Cost</th><th>Total Ship Cost</th><th>Net Revenue</th><th>Ship Cost %</th></tr></thead>
+    <tbody>`;
+  CHANNELS.forEach(ch => {
+    const bf  = SHIP_BF[ch].cost;
+    const exp = SHIP_EXP[ch].units * EXP_RATE;
+    const tot = bf + exp;
+    const nr  = NR[ch].net;
+    const pct = tot / nr;
+    h += `<tr><td>${ch}</td><td>${fmt(bf)}</td><td>${fmt(exp)}</td><td><strong>${fmt(tot)}</strong></td><td>${fmt(nr)}</td><td>${pctBadge(pct)}</td></tr>`;
+  });
+  h += `</tbody><tfoot><tr><td>Total</td><td>${fmt(CHANNELS.reduce((s,ch)=>s+SHIP_BF[ch].cost,0))}</td><td>${fmt(CHANNELS.reduce((s,ch)=>s+SHIP_EXP[ch].units*EXP_RATE,0))}</td><td>${fmt(totalShip)}</td><td>${fmt(totalNR)}</td><td>${pctBadge(totalShip/totalNR)}</td></tr></tfoot>
+  </table></div>`;
+
+  // Broomfield Detail
+  h += `<div class="section-title">Broomfield Detail (Location 1)</div>
+  <div class="summary-table-wrap"><table>
+    <thead><tr><th>Channel</th><th>Fulfillments</th><th>With Cost</th><th>Missing Cost</th><th>Total Ship Cost</th><th>Avg / Fulfillment</th></tr></thead>
+    <tbody>`;
+  CHANNELS.forEach(ch => {
+    const b = SHIP_BF[ch];
+    const miss = b.ff - b.with_cost;
+    const avg  = b.with_cost > 0 ? b.cost / b.with_cost : 0;
+    h += `<tr><td>${ch}</td><td>${fmtN(b.ff)}</td><td>${fmtN(b.with_cost)}</td>
+      <td class="${miss>20?'val-warn':''}">${fmtN(miss)}</td>
+      <td>${fmt(b.cost)}</td><td>${fmt(avg)}</td></tr>`;
+  });
+  const totFF = CHANNELS.reduce((s,ch)=>s+SHIP_BF[ch].ff,0);
+  const totWC = CHANNELS.reduce((s,ch)=>s+SHIP_BF[ch].with_cost,0);
+  const totBF = CHANNELS.reduce((s,ch)=>s+SHIP_BF[ch].cost,0);
+  h += `</tbody><tfoot><tr><td>Total</td><td>${fmtN(totFF)}</td><td>${fmtN(totWC)}</td><td>${fmtN(totFF-totWC)}</td><td>${fmt(totBF)}</td><td>${fmt(totBF/totWC)}</td></tr></tfoot>
+  </table></div>`;
+
+  // Expeditors Detail
+  h += `<div class="section-title">Expeditors Detail (Locations 2 &amp; 9 — $${EXP_RATE}/unit flat)</div>
+  <div class="summary-table-wrap"><table>
+    <thead><tr><th>Channel</th><th>Fulfillments</th><th>Units Shipped</th><th>Avg Cost / Unit</th><th>Est. Ship Cost</th></tr></thead>
+    <tbody>`;
+  CHANNELS.forEach(ch => {
+    const e   = SHIP_EXP[ch];
+    const cost= e.units * EXP_RATE;
+    h += `<tr><td>${ch}</td><td>${fmtN(e.ff)}</td><td>${fmtN(e.units)}</td><td>${fmt(EXP_RATE)}</td><td>${fmt(cost)}</td></tr>`;
+  });
+  const totEFF  = CHANNELS.reduce((s,ch)=>s+SHIP_EXP[ch].ff,0);
+  const totEU   = CHANNELS.reduce((s,ch)=>s+SHIP_EXP[ch].units,0);
+  const totECost= totEU * EXP_RATE;
+  h += `</tbody><tfoot><tr><td>Total</td><td>${fmtN(totEFF)}</td><td>${fmtN(totEU)}</td><td>${fmt(EXP_RATE)}</td><td>${fmt(totECost)}</td></tr></tfoot>
+  </table></div>`;
+
+  // Forecast vs Actual (prorated)
+  h += `<div class="section-title">Ship Cost — Prorated Forecast vs Actual</div>
+  <div class="summary-table-wrap"><table>
+    <thead><tr><th>Channel</th><th>Monthly FC</th><th>Prorated FC</th><th>Actual</th><th>$ Var</th><th>% Var</th></tr></thead>
+    <tbody>`;
+  CHANNELS.forEach(ch => {
+    const act = SHIP[ch].total;
+    const pro = prorated(FC[ch].ship);
+    const vD  = act - pro;  // for ship cost, lower = better, so negative = favorable
+    const vP  = vD / pro;
+    h += `<tr><td>${ch}</td><td>${fmt(FC[ch].ship)}</td><td>${fmt(pro)}</td><td>${fmt(act)}</td>
+      <td class="${varClass(vD,true)}">${varStr(vD,true)}</td>
+      <td class="${varClass(vP,true)}">${varStr(vP,false)}</td></tr>`;
+  });
+  const totFCSh = CHANNELS.reduce((s,ch)=>s+FC[ch].ship,0);
+  const totProSh= CHANNELS.reduce((s,ch)=>s+prorated(FC[ch].ship),0);
+  const vDT     = totalShip - totProSh;
+  const vPT     = vDT / totProSh;
+  h += `</tbody><tfoot><tr><td>Total</td><td>${fmt(totFCSh)}</td><td>${fmt(totProSh)}</td><td>${fmt(totalShip)}</td>
+    <td class="${varClass(vDT,true)}">${varStr(vDT,true)}</td>
+    <td class="${varClass(vPT,true)}">${varStr(vPT,false)}</td></tr></tfoot>
+  </table></div>`;
+
+  document.getElementById('tab-ship-analysis').innerHTML = h;
+}
+
+// ── Tab 6: Cost Insights ──────────────────────────────────────────────────────
+function renderCostInsights(d) {
+  const internalMTD = parseFloat(document.getElementById('ci-internal-labor')?.value) || 0;
+  const tempMonthly = parseFloat(document.getElementById('ci-temp-agency')?.value)    || 0;
+  const internalProj = DAYS > 0 ? internalMTD * (MONTH_DAYS / DAYS) : 0;
+  const totalLbrProj = internalProj + tempMonthly;
+  const lbrVar = totalLbrProj - WAREHOUSE_LBR_FC;
+  const lbrCls = lbrVar <= 0 ? 'ci-vs-row-pos' : 'ci-vs-row-neg';
+
+  // Other COGS
+  const otherCOGSTotal = OTHER_COGS.inbound_freight + OTHER_COGS.other_cogs + OTHER_COGS.inventory_adjustments;
+  const otherCOGSProFC = prorated(OTHER_COGS_FC);
+  const otherVar = otherCOGSTotal - otherCOGSProFC;
+  const otherCls = otherVar <= 0 ? 'ci-vs-row-pos' : 'ci-vs-row-neg';
+
+  // Pick/Pack
+  const totalExpFF  = CHANNELS.reduce((s,ch) => s + SHIP_EXP[ch].ff, 0);
+  const pickpackMTD = totalExpFF * PICKPACK_RATE;
+  const ppProFC     = prorated(PICKPACK_FC);
+  const ppVar       = pickpackMTD - ppProFC;
+  const ppCls       = ppVar <= 0 ? 'ci-vs-row-pos' : 'ci-vs-row-neg';
+
+  let h = `
+  <!-- Section A: Warehouse Labor -->
+  <div class="section-title">A — Warehouse Labor · Forecast: $${WAREHOUSE_LBR_FC.toLocaleString()}/mo</div>
+  <div class="ci-inputs-row">
+    <div class="ci-input-card">
+      <label class="ci-input-label" for="ci-internal-labor">Internal Warehouse Labor (MTD Actual $)</label>
+      <input class="ci-input-field" id="ci-internal-labor" type="number" placeholder="0" onchange="renderAll()">
+      <div class="ci-input-hint">Projected monthly: ${internalMTD > 0 ? fmt(internalProj) : '—'}</div>
+    </div>
+    <div class="ci-input-card">
+      <label class="ci-input-label" for="ci-temp-agency">3P Temp Agency (projected $/mo)</label>
+      <input class="ci-input-field" id="ci-temp-agency" type="number" placeholder="0" onchange="renderAll()">
+      <div class="ci-input-hint">Enter as full-month projection</div>
+    </div>
+  </div>
+  <div class="ci-summary-card">
+    <div class="ci-summary-header">
+      <span class="ci-summary-title">Warehouse Labor Summary</span>
+      <span class="ci-summary-sub">DAYS ${DAYS}/${MONTH_DAYS}</span>
+    </div>
+    <div class="ci-metric-row"><span class="ci-metric-label">MTD Actual (Internal)</span><span class="ci-metric-val">${internalMTD ? fmt(internalMTD) : '—'}</span></div>
+    <div class="ci-metric-row"><span class="ci-metric-label">Projected Monthly (Internal)</span><span class="ci-metric-val">${internalMTD ? fmt(internalProj) : '—'}</span></div>
+    <div class="ci-metric-row"><span class="ci-metric-label">3P Temp Monthly</span><span class="ci-metric-val">${tempMonthly ? fmt(tempMonthly) : '—'}</span></div>
+    <div class="ci-total-row"><span class="ci-total-label">Total Projected Monthly</span><span class="ci-total-val">${(internalMTD||tempMonthly) ? fmt(totalLbrProj) : '—'}</span></div>
+    ${(internalMTD||tempMonthly) ? `<div class="ci-vs-row ${lbrCls}"><span class="ci-vs-label">vs $${WAREHOUSE_LBR_FC.toLocaleString()} Forecast</span><span class="ci-vs-val" style="color:${lbrVar<=0?'var(--positive)':'var(--negative)'}">${lbrVar<=0?'':'+'}${fmt(lbrVar)}</span></div>` : ''}
+  </div>
+
+  <!-- Section B: Other COGS -->
+  <div class="section-title">B — Other COGS · Forecast: ${fmt(OTHER_COGS_FC)}/mo · Prorated: ${fmt(otherCOGSProFC)}</div>
+  <div class="ci-summary-card">
+    <div class="ci-summary-header">
+      <span class="ci-summary-title">Other COGS Summary</span>
+      <span class="ci-summary-sub">Accounts 50020 / 50040 / 50050 — manually updated</span>
+    </div>
+    <div class="ci-metric-row"><span class="ci-metric-label">50020 Inbound Freight</span><span class="ci-metric-val">${fmt(OTHER_COGS.inbound_freight)}</span></div>
+    <div class="ci-metric-row"><span class="ci-metric-label">50040 Other COGS</span><span class="ci-metric-val">${fmt(OTHER_COGS.other_cogs)}</span></div>
+    <div class="ci-metric-row"><span class="ci-metric-label">50050 Inventory Adjustments</span><span class="ci-metric-val">${fmt(OTHER_COGS.inventory_adjustments)}</span></div>
+    <div class="ci-total-row"><span class="ci-total-label">Total MTD</span><span class="ci-total-val">${fmt(otherCOGSTotal)}</span></div>
+    <div class="ci-vs-row ${otherCls}"><span class="ci-vs-label">vs Prorated FC ${fmt(otherCOGSProFC)}</span><span class="ci-vs-val" style="color:${otherVar<=0?'var(--positive)':'var(--negative)'}">${otherVar<=0?'':'+'}${fmt(otherVar)}</span></div>
+    <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);margin-top:10px;">✓ Live from NetSuite (internal IDs 298 / 301 / 302) — queried March 1–24, 2026.</div>
+  </div>
+
+  <!-- Section C: Pick/Pack -->
+  <div class="section-title">C — 3P Pick/Pack Fees · Forecast: ${fmt(PICKPACK_FC)}/mo · Rate: $${PICKPACK_RATE}/FF</div>
+  <div class="ci-summary-card">
+    <div class="ci-summary-header">
+      <span class="ci-summary-title">Pick/Pack Summary</span>
+      <span class="ci-summary-sub">Expeditors fulfillments × $${PICKPACK_RATE}</span>
+    </div>
+    ${CHANNELS.map(ch => `<div class="ci-metric-row"><span class="ci-metric-label">${ch}</span><span class="ci-metric-val">${fmtN(SHIP_EXP[ch].ff)} FFs</span></div>`).join('')}
+    <div class="ci-metric-row"><span class="ci-metric-label">Total Expeditors FFs</span><span class="ci-metric-val">${fmtN(totalExpFF)}</span></div>
+    <div class="ci-total-row"><span class="ci-total-label">Total Pick/Pack MTD</span><span class="ci-total-val">${fmt(pickpackMTD)}</span></div>
+    <div class="ci-vs-row ${ppCls}"><span class="ci-vs-label">vs Prorated FC ${fmt(ppProFC)}</span><span class="ci-vs-val" style="color:${ppVar<=0?'var(--positive)':'var(--negative)'}">${ppVar<=0?'':'+'}${fmt(ppVar)}</span></div>
+  </div>`;
+
+  document.getElementById('tab-cost-insights').innerHTML = h;
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  renderAll();
+  document.getElementById('tariff-input').addEventListener('change', renderAll);
+});
+</script>
+</body>
+</html>
